@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import ReduxProvider from './ReduxProvider';
 import HexagonMenu from '@/components/layout/HexagonMenu';
 
 export const metadata: Metadata = {
-  title: 'کاستومارت | سفارش آثار هنری سفارشی',
-  description: 'ارتباط مستقیم با هنرمندان و سفارش آثار هنری دلخواه',
+  title: 'کاستومارت',
+  description: 'سفارش آثار هنری سفارشی',
 };
 
 export default function RootLayout({
@@ -15,8 +16,10 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body className="bg-[#FAF9F6] font-vazirmatn">
-        <main className="min-h-screen pb-20">{children}</main>
-        <HexagonMenu />
+        <ReduxProvider>
+          <main className="min-h-screen pb-20">{children}</main>
+          <HexagonMenu />
+        </ReduxProvider>
       </body>
     </html>
   );
